@@ -1,0 +1,6 @@
+name = "sprouts-lean"
+version = "0.1.0"
+defaultTargets = ["Sprouts"]
+
+[[lean_lib]]
+name = "Sprouts"

@@ -1,0 +1,68 @@
+name: Lean 4 Build & Axiom Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build entire library (0 errors, 0 warnings)
+        run: lake build
+
+      - name: Verify zero sorry / admit / custom axiom in code
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          def strip_comments(src: str) -> str:
+              out, i, n, depth = [], 0, len(src), 0
+              while i < n:
+                  if depth == 0 and src[i:i+2] == '--':
+                      j = src.find('\n', i)
+                      if j == -1: break
+                      out.append('\n')
+                      i = j + 1
+                  elif src[i:i+2] == '/-':
+                      depth += 1
+                      i += 2
+                  elif depth > 0 and src[i:i+2] == '-/':
+                      depth -= 1
+                      i += 2
+                  elif depth == 0:
+                      out.append(src[i])
+                      i += 1
+                  else:
+                      if src[i] == '\n': out.append('\n')
+                      i += 1
+              return ''.join(out)
+
+          bad = []
+          for p in sorted(pathlib.Path('Sprouts').rglob('*.lean')):
+              code = strip_comments(p.read_text())
+              for lineno, line in enumerate(code.splitlines(), 1):
+                  if re.search(r'\b(sorry|admit)\b', line) or re.match(r'^\s*axiom\b', line):
+                      bad.append(f"{p}:{lineno}: {line.strip()}")
+          if bad:
+              print("ERROR: Found sorry/admit/axiom in Lean code:")
+              print("\n".join(bad))
+              sys.exit(1)
+          print("OK: Zero sorry, admit, or custom axiom in all Sprouts/*.lean source files.")
+          EOF
+
+      - name: Run Statements.lean axiom audit
+        run: |
+          lake env lean Statements.lean | tee audit.log
+          if grep -E '(sorryAx|ofReduceBool|trustCompiler)' audit.log; then
+            echo "ERROR: Non-standard axiom detected!"
+            exit 1
+          fi
