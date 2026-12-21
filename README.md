@@ -69,6 +69,55 @@ crosscap genus `h ≥ 1`).
      - Depth-3 reachability from `Start_3` to `P* = ([(-2, 0, -2, 1)], [(0, 1)])` with
        `G_S = 0` vs. `G_T = 3` (`thm5_depth3_reachability_start3`).
 
+8. **`Sprouts/Length32Chains.lean` — Length-3/2 Sprouts Chains (Unconditional Normal & Misère Solution + Degree-2 Sharpness)**
+   - Exact closed 3-family transition system for `T_0(r) = (3^r)`, `T_1(r) = (2, 3^(r-1))`, and
+     `T_2(r) = (2, 3^(r-2), 2)` (`r ≥ 1`): every legal play has fixed length parity
+     (`chain_fixed_parity`), yielding exact Normal Sprague–Grundy nimbers
+     `G(T_0(r)) = G(T_2(r)) = (r - 1) % 2` and `G(T_1(r)) = r % 2`
+     (`chain_normal_nimber`, `T0_normal_nimber`, `T1_normal_nimber`, `T2_normal_nimber`) and
+     exact Misère outcomes (`chain_misere_outcome`, `T0_misere_outcome`, `T1_misere_outcome`,
+     `T2_misere_outcome`) for all `r ≥ 1`.
+   - Degree-2 sharpness counterexample: pure kernel-verified (`decide`, zero `ofReduceBool`) proof
+     that the 6-region degree-3 double-star `S_6` has exact nimber `G(S_6) = 2 ∉ {0, 1}`
+     (`thm_S6_degree_sharpness`).
+
+9. **`Sprouts/SingleBoundaryPeriod3.lean` — Single-Boundary `F_k` Period-3 Reduction (Theorems 2B & 2C) & Refutations**
+   - Exact planar single-boundary Sprouts transition semantics (`RawStep`), bisimulation invariance
+     (region permutation, dihedral rotation/reflection, dead-region/lone-vertex demotion, vertex
+     renaming), and the Sprague–Grundy disjunctive-sum theorem (`G_append_disjoint`).
+   - **Theorem 2B (`thm2B_two_leaf_reduction`):** Unconditional simultaneous strong-induction
+     reduction showing that `G(Q_1(x, y)) = 0` for all `L = x + y + 2 = 3j ≤ 3M` implies
+     `G(P(1, 3m - 1)) = 0` (`k ≤ 3M + 5`), `G(P(1, 3m + 1)) = 1` (`k ≤ 3M + 4`),
+     `G(F_{3m}) = 0` (`k ≤ 3M + 9`), `G(F_{3m + 2}) = 1` (`k ≤ 3M + 8`), and
+     `G(F_{3m + 1}) ≥ 2` (`k ≤ 3M + 7`).
+   - **Theorem 2C (`thm2C_separating_closure`):** Zero-gap separating-path closure proving
+     `G(R(a_1, a_2; b_1, b_2)) ≠ 0` for all `(a_1 + a_2) + (b_1 + b_2) ≡ 2 (mod 3)`.
+   - **Kernel-Verified Refutations (`decide`, zero `ofReduceBool`):**
+     - Naive 2-parameter refutation `P(7, 5) ≠ 0` (`refutation_P7_5_nonzero`).
+     - Multi-leaf closure refutations at `m = 6, L = 6` (`G = 1`, `refutation_m6_L6_nimber_one`)
+       and `m = 4, L = 9` (`(0, 1, 3, 5)`, N-position, `refutation_m4_L9_nonzero`).
+
+10. **`Sprouts/SurfacePSPACE.lean` — Surface `(k, 1)`-Sprouts PSPACE-Completeness Reduction & Structural Obstructions**
+    - **Proposition 2.1 (`surfaceK1_totalLives_step`):** Every legal Surface `(k, 1)`-Sprouts move
+      strictly decreases total remaining lives by `1` (giving `≤ L₀` ply depth and PSPACE membership).
+    - **Theorem 2.2 (Exact Game-Tree Isomorphism `SurfaceK1Sprouts (buildTightMap G) ≃ ArcKayles G`):**
+      Explicit linear-size orientable combinatorial map `buildTightMap G` (`|V| + 2|E|` vertices,
+      `4|E|` edges / `8|E|` darts, uniform capacity `k = max 3 (Δ(G) + 1) = Δ(G) + 1` for `Δ ≥ 2`,
+      genus `2g + |V| ≤ 2|E| + 1`, `buildTightMap_valid`, `buildTightMap_face_classification`,
+      `buildTightMap_genus_bound`) with strong bisimulation to Impartial Arc Kayles
+      (`buildTightMap_bisimulation`), preserving Normal outcomes
+      (`surfaceK1_normalOutcome_iff_arcKayles`), Misère outcomes
+      (`surfaceK1_misereOutcome_iff_arcKayles`), and Sprague–Grundy nimbers
+      (`surfaceK1_hasNimber_iff_arcKayles`).
+    - **Theorem 3.1 (`SurfaceRibbonGraph.universal_capacity3_incidence_cap`):** On any compact
+      surface ribbon graph (orientable or non-orientable), every live capacity-3 spot (`deg v ≤ 2`)
+      is incident to at most `2` distinct faces (`≤ 1` face when `deg v = 1`, `deg1_at_most_one_face`).
+    - **Theorem 4.2 (`sea_trivial_partition_escape`) & Proposition 4.1 (`one_spot_island_sea_collapse`):**
+      In multiply-connected planar "Sea" faces, every merge leaves all other islands intact, every
+      split admits the trivial partition `(S = all other islands, S̄ = ∅)` (with adjacent degree-2
+      fuse spots leaving an inert sub-face), and a sea face of `m ≥ 1` 1-spot islands collapses to
+      exact Sprague–Grundy nimber `(m - 1) % 2`.
+
 ## Verification
 
 ```bash

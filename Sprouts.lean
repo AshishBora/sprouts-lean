@@ -5,3 +5,6 @@ import Sprouts.Termination
 import Sprouts.SurfaceMoveBounds
 import Sprouts.SurfaceLimitGenus
 import Sprouts.SurfaceCounterexamples
+import Sprouts.SingleBoundaryPeriod3
+import Sprouts.Length32Chains
+import Sprouts.SurfacePSPACE

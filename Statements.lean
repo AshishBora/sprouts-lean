@@ -135,3 +135,93 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 
 #check @Sprouts.SurfaceCounterexamples.thm5_depth3_reachability_start3
 #print axioms Sprouts.SurfaceCounterexamples.thm5_depth3_reachability_start3
+
+-- Length-3/2 Sprouts Chains: Unconditional Normal & Misère Solution + Degree-2 Sharpness
+#check @Sprouts.Length32Chains.chain_fixed_parity
+#print axioms Sprouts.Length32Chains.chain_fixed_parity
+
+#check @Sprouts.Length32Chains.chain_normal_nimber
+#print axioms Sprouts.Length32Chains.chain_normal_nimber
+
+#check @Sprouts.Length32Chains.T0_normal_nimber
+#print axioms Sprouts.Length32Chains.T0_normal_nimber
+
+#check @Sprouts.Length32Chains.T1_normal_nimber
+#print axioms Sprouts.Length32Chains.T1_normal_nimber
+
+#check @Sprouts.Length32Chains.T2_normal_nimber
+#print axioms Sprouts.Length32Chains.T2_normal_nimber
+
+#check @Sprouts.Length32Chains.chain_misere_outcome
+#print axioms Sprouts.Length32Chains.chain_misere_outcome
+
+#check @Sprouts.Length32Chains.T0_misere_outcome
+#print axioms Sprouts.Length32Chains.T0_misere_outcome
+
+#check @Sprouts.Length32Chains.T1_misere_outcome
+#print axioms Sprouts.Length32Chains.T1_misere_outcome
+
+#check @Sprouts.Length32Chains.T2_misere_outcome
+#print axioms Sprouts.Length32Chains.T2_misere_outcome
+
+#check @Sprouts.Length32Chains.thm_S6_degree_sharpness
+#print axioms Sprouts.Length32Chains.thm_S6_degree_sharpness
+
+-- Single-Boundary F_k Period-3 Reduction (Theorems 2B & 2C) + Refutations
+#check @Sprouts.SingleBoundaryPeriod3.G_append_disjoint
+#print axioms Sprouts.SingleBoundaryPeriod3.G_append_disjoint
+
+#check @Sprouts.SingleBoundaryPeriod3.thm2B_two_leaf_reduction
+#print axioms Sprouts.SingleBoundaryPeriod3.thm2B_two_leaf_reduction
+
+#check @Sprouts.SingleBoundaryPeriod3.thm2C_separating_closure
+#print axioms Sprouts.SingleBoundaryPeriod3.thm2C_separating_closure
+
+#check @Sprouts.SingleBoundaryPeriod3.refutation_P7_5_nonzero
+#print axioms Sprouts.SingleBoundaryPeriod3.refutation_P7_5_nonzero
+
+#check @Sprouts.SingleBoundaryPeriod3.refutation_m6_L6_nimber_one
+#print axioms Sprouts.SingleBoundaryPeriod3.refutation_m6_L6_nimber_one
+
+#check @Sprouts.SingleBoundaryPeriod3.refutation_m4_L9_nonzero
+#print axioms Sprouts.SingleBoundaryPeriod3.refutation_m4_L9_nonzero
+
+-- Surface (k, 1)-Sprouts PSPACE Reduction (Prop 2.1, Thm 2.2), Capacity-3 Cap (Thm 3.1), & Sea Faces (Prop 4.1, Thm 4.2)
+#check @Sprouts.SurfacePSPACE.surfaceK1_totalLives_step
+#print axioms Sprouts.SurfacePSPACE.surfaceK1_totalLives_step
+
+#check @Sprouts.SurfacePSPACE.buildTightMap_valid
+#print axioms Sprouts.SurfacePSPACE.buildTightMap_valid
+
+#check @Sprouts.SurfacePSPACE.buildTightMap_face_classification
+#print axioms Sprouts.SurfacePSPACE.buildTightMap_face_classification
+
+#check @Sprouts.SurfacePSPACE.buildTightMap_genus_bound
+#print axioms Sprouts.SurfacePSPACE.buildTightMap_genus_bound
+
+#check @Sprouts.SurfacePSPACE.buildTightMap_bisimulation
+#print axioms Sprouts.SurfacePSPACE.buildTightMap_bisimulation
+
+#check @Sprouts.SurfacePSPACE.surfaceK1_normalOutcome_iff_arcKayles
+#print axioms Sprouts.SurfacePSPACE.surfaceK1_normalOutcome_iff_arcKayles
+
+#check @Sprouts.SurfacePSPACE.surfaceK1_misereOutcome_iff_arcKayles
+#print axioms Sprouts.SurfacePSPACE.surfaceK1_misereOutcome_iff_arcKayles
+
+#check @Sprouts.SurfacePSPACE.surfaceK1_hasNimber_iff_arcKayles
+#print axioms Sprouts.SurfacePSPACE.surfaceK1_hasNimber_iff_arcKayles
+
+#check @Sprouts.SurfacePSPACE.SurfaceRibbonGraph.deg1_at_most_one_face
+#print axioms Sprouts.SurfacePSPACE.SurfaceRibbonGraph.deg1_at_most_one_face
+
+#check @Sprouts.SurfacePSPACE.SurfaceRibbonGraph.deg2_at_most_two_faces
+#print axioms Sprouts.SurfacePSPACE.SurfaceRibbonGraph.deg2_at_most_two_faces
+
+#check @Sprouts.SurfacePSPACE.SurfaceRibbonGraph.universal_capacity3_incidence_cap
+#print axioms Sprouts.SurfacePSPACE.SurfaceRibbonGraph.universal_capacity3_incidence_cap
+
+#check @Sprouts.SurfacePSPACE.sea_trivial_partition_escape
+#print axioms Sprouts.SurfacePSPACE.sea_trivial_partition_escape
+
+#check @Sprouts.SurfacePSPACE.one_spot_island_sea_collapse
+#print axioms Sprouts.SurfacePSPACE.one_spot_island_sea_collapse
