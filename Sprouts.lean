@@ -8,3 +8,8 @@ import Sprouts.SurfaceCounterexamples
 import Sprouts.SingleBoundaryPeriod3
 import Sprouts.Length32Chains
 import Sprouts.SurfacePSPACE
+import Sprouts.PlanarSemantics
+import Sprouts.CanonicalSoundness
+import Sprouts.CertChecker
+import Sprouts.NormalCert_1_7
+import Sprouts.MisereCert_1_5

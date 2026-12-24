@@ -225,3 +225,128 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 
 #check @Sprouts.SurfacePSPACE.one_spot_island_sea_collapse
 #print axioms Sprouts.SurfacePSPACE.one_spot_island_sea_collapse
+
+-- Verified Planar Sprouts Solver: Exact Raw Semantics, Bisimulation, Sprague-Grundy, & Misère *-Pair Cancellation
+#check @Sprouts.PlanarSemantics.RawStep_lives_lt
+#print axioms Sprouts.PlanarSemantics.RawStep_lives_lt
+
+#check @Sprouts.PlanarSemantics.wf_RawStep
+#print axioms Sprouts.PlanarSemantics.wf_RawStep
+
+#check @Sprouts.PlanarSemantics.normalWin_iff
+#print axioms Sprouts.PlanarSemantics.normalWin_iff
+
+#check @Sprouts.PlanarSemantics.misereWin_iff
+#print axioms Sprouts.PlanarSemantics.misereWin_iff
+
+#check @Sprouts.PlanarSemantics.hasNimber_iff
+#print axioms Sprouts.PlanarSemantics.hasNimber_iff
+
+#check @Sprouts.PlanarSemantics.hasNimber_unique
+#print axioms Sprouts.PlanarSemantics.hasNimber_unique
+
+#check @Sprouts.PlanarSemantics.hasNimber_exists
+#print axioms Sprouts.PlanarSemantics.hasNimber_exists
+
+#check @Sprouts.PlanarSemantics.normalWin_iff_not_nimber_zero
+#print axioms Sprouts.PlanarSemantics.normalWin_iff_not_nimber_zero
+
+#check @Sprouts.PlanarSemantics.PosBisim.preserves_normalWin
+#print axioms Sprouts.PlanarSemantics.PosBisim.preserves_normalWin
+
+#check @Sprouts.PlanarSemantics.PosBisim.preserves_misereWin
+#print axioms Sprouts.PlanarSemantics.PosBisim.preserves_misereWin
+
+#check @Sprouts.PlanarSemantics.PosBisim.preserves_hasNimber
+#print axioms Sprouts.PlanarSemantics.PosBisim.preserves_hasNimber
+
+#check @Sprouts.PlanarSemantics.hasNimber_append_disjoint
+#print axioms Sprouts.PlanarSemantics.hasNimber_append_disjoint
+
+#check @Sprouts.PlanarSemantics.hasNimber_self_cancel
+#print axioms Sprouts.PlanarSemantics.hasNimber_self_cancel
+
+#check @Sprouts.PlanarSemantics.misereWin_star_pair
+#print axioms Sprouts.PlanarSemantics.misereWin_star_pair
+
+-- Verified Planar Sprouts Solver: Zero-Trust Canonicalization, Move-Generator, & Reduction Soundness
+#check @Sprouts.CanonicalSoundness.normalizePos_bisim
+#print axioms Sprouts.CanonicalSoundness.normalizePos_bisim
+
+#check @Sprouts.CanonicalSoundness.stepWitness_sound
+#print axioms Sprouts.CanonicalSoundness.stepWitness_sound
+
+#check @Sprouts.CanonicalSoundness.execMoves_complete
+#print axioms Sprouts.CanonicalSoundness.execMoves_complete
+
+#check @Sprouts.CanonicalSoundness.execMoves_sound
+#print axioms Sprouts.CanonicalSoundness.execMoves_sound
+
+#check @Sprouts.CanonicalSoundness.hasNimber_of_reducedLands
+#print axioms Sprouts.CanonicalSoundness.hasNimber_of_reducedLands
+
+#check @Sprouts.CanonicalSoundness.not_hasNimber_of_reducedLands
+#print axioms Sprouts.CanonicalSoundness.not_hasNimber_of_reducedLands
+
+#check @Sprouts.CanonicalSoundness.misereWin_misereReduce
+#print axioms Sprouts.CanonicalSoundness.misereWin_misereReduce
+
+-- Verified Planar Sprouts Solver: Braun-Tree O(log N) Certificate Checker Soundness
+#check @Sprouts.CertChecker.BraunTree.get?_ofList
+#print axioms Sprouts.CertChecker.BraunTree.get?_ofList
+
+#check @Sprouts.CertChecker.checkNormalCert_sound
+#print axioms Sprouts.CertChecker.checkNormalCert_sound
+
+#check @Sprouts.CertChecker.normalLoss_of_cert
+#print axioms Sprouts.CertChecker.normalLoss_of_cert
+
+#check @Sprouts.CertChecker.normalWin_of_cert
+#print axioms Sprouts.CertChecker.normalWin_of_cert
+
+#check @Sprouts.CertChecker.checkMisereCert_sound
+#print axioms Sprouts.CertChecker.checkMisereCert_sound
+
+#check @Sprouts.CertChecker.misereWin_of_cert
+#print axioms Sprouts.CertChecker.misereWin_of_cert
+
+#check @Sprouts.CertChecker.misereLoss_of_cert
+#print axioms Sprouts.CertChecker.misereLoss_of_cert
+
+-- Pure-Kernel Machine-Verified Normal Sprouts Outcomes (n = 1..7)
+#check @Sprouts.NormalCert_1_7.normal_sprouts_n1_loss
+#print axioms Sprouts.NormalCert_1_7.normal_sprouts_n1_loss
+
+#check @Sprouts.NormalCert_1_7.normal_sprouts_n2_loss
+#print axioms Sprouts.NormalCert_1_7.normal_sprouts_n2_loss
+
+#check @Sprouts.NormalCert_1_7.normal_sprouts_n3_win
+#print axioms Sprouts.NormalCert_1_7.normal_sprouts_n3_win
+
+#check @Sprouts.NormalCert_1_7.normal_sprouts_n4_win
+#print axioms Sprouts.NormalCert_1_7.normal_sprouts_n4_win
+
+#check @Sprouts.NormalCert_1_7.normal_sprouts_n5_win
+#print axioms Sprouts.NormalCert_1_7.normal_sprouts_n5_win
+
+#check @Sprouts.NormalCert_1_7.normal_sprouts_n6_loss
+#print axioms Sprouts.NormalCert_1_7.normal_sprouts_n6_loss
+
+#check @Sprouts.NormalCert_1_7.normal_sprouts_n7_loss
+#print axioms Sprouts.NormalCert_1_7.normal_sprouts_n7_loss
+
+-- Pure-Kernel Machine-Verified Misère Sprouts Outcomes (n = 1..5)
+#check @Sprouts.MisereCert_1_5.misere_sprouts_n1_win
+#print axioms Sprouts.MisereCert_1_5.misere_sprouts_n1_win
+
+#check @Sprouts.MisereCert_1_5.misere_sprouts_n2_loss
+#print axioms Sprouts.MisereCert_1_5.misere_sprouts_n2_loss
+
+#check @Sprouts.MisereCert_1_5.misere_sprouts_n3_loss
+#print axioms Sprouts.MisereCert_1_5.misere_sprouts_n3_loss
+
+#check @Sprouts.MisereCert_1_5.misere_sprouts_n4_loss
+#print axioms Sprouts.MisereCert_1_5.misere_sprouts_n4_loss
+
+#check @Sprouts.MisereCert_1_5.misere_sprouts_n5_win
+#print axioms Sprouts.MisereCert_1_5.misere_sprouts_n5_win
